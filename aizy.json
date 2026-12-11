@@ -9,9 +9,12 @@
       "keep": true,
       "group": true,
       "scope": true,
-      "hears": ["merged"],
+      "hears": [
+        "merged"
+      ],
       "name": "{project}-commander",
-      "icon": "shield"
+      "icon": "shield",
+      "model": "opus"
     },
     {
       "role": "investigator",
@@ -19,7 +22,8 @@
       "new": "New Investigator",
       "scope": true,
       "merge": false,
-      "icon": "eye"
+      "icon": "eye",
+      "model": "claude-mythos-5-2"
     },
     {
       "role": "timeline",
@@ -29,7 +33,8 @@
       "single": true,
       "keep": true,
       "merge": false,
-      "icon": "book"
+      "icon": "book",
+      "model": "opus"
     },
     {
       "role": "challenger",
@@ -38,7 +43,8 @@
       "new": "New Challenger",
       "single": true,
       "merge": false,
-      "icon": "compass"
+      "icon": "compass",
+      "model": "claude-mythos-5-2"
     }
   ]
 }

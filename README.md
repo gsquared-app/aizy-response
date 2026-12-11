@@ -21,6 +21,19 @@ The shape follows a documented pattern — splitting an incident across parallel
 
 > Use this to investigate incidents on systems your organization owns or is responsible for.
 
+## Models per role
+
+`aizy.json` sets a model per role: the **commander** and **timeline keeper** run on `opus` (coordination and record-keeping, mostly mechanical), while the **investigator** and **challenger** run on `claude-mythos-5-2`, strongest at the analysis and adversarial reasoning they do. These sessions start on that model with no extra step.
+
+Override per project without editing the plugin:
+
+```sh
+aizy project set <project> --role-model aizy-incident:commander=claude-mythos-5-2
+aizy project set <project> --role-model aizy-incident:investigator=opus
+```
+
+`auto` returns a role to the model set here; `session new --model` picks one for a single session. Mythos is gated per organization — teammates without access should map the Mythos roles to a model they have.
+
 ## Install
 
 ```sh
