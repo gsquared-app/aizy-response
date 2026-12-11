@@ -24,7 +24,7 @@ The shape follows a documented pattern — splitting an incident across parallel
 ## Install
 
 ```sh
-aizy plugin add https://github.com/<your-org>/aizy-incident.git   # or a local path
+aizy plugin add https://github.com/ggal625/aizy-incident.git   # or a local path
 aizy project set <project> --way aizy-incident
 aizy session new <project> --role aizy-incident:commander
 ```
