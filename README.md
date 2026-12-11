@@ -1,0 +1,32 @@
+# aizy-incident
+
+An [Aizy](https://aizy.gsquared.app/) way of working for a **security incident response investigation**. It coordinates several Claude sessions the way a good incident team works: one commander keeps the hypothesis list, investigators each work one data source in parallel, a timeline keeper holds the single corroborated evidence log, and a challenger argues against the leading theory.
+
+The shape follows a documented pattern — splitting an incident across parallel sessions, one per data source (logs, auth, network, recent changes), with an orchestrator that reads only their summaries so its context stays clean — and Anthropic's Frontier Red Team finding that groups of agents converge on shared evidence and drop the decisive fact only one of them holds. So here the investigators are told to surface exactly those private facts, the timeline keeper won't promote a claim to fact until a second independent source agrees, and the challenger exists to test the comfortable answer.
+
+## Roles
+
+| Role | Who starts it | What it does |
+|------|---------------|--------------|
+| `aizy-incident:commander` | you (one per project) | Keeps the incident scope and hypothesis list, starts investigators, reads only summaries, decides. Does not dig through raw logs. |
+| `aizy-incident:investigator` | the commander | Works one assigned data source or hypothesis, read-only, and reports findings with their source. |
+| `aizy-incident:timeline` | the commander (one per incident) | Holds the one timeline; corroborates each entry against a second source before promoting it to fact. |
+| `aizy-incident:challenger` | the commander (one per incident) | Argues against the leading theory and draws out facts only one investigator holds. |
+
+## Read-only by default, containment to a human
+
+- Investigators **read and copy; they never change a system or clear a log**. Preserving evidence is part of the job.
+- **Containment and remediation are the user's call** — isolating a host, disabling an account, blocking an address, quarantining a file — proposed through the commander and taken only on the user's word, never on a finding alone.
+- A fact rests on **two independent sources** before the timeline treats it as established, because an attacker may have altered one log.
+
+> Use this to investigate incidents on systems your organization owns or is responsible for.
+
+## Install
+
+```sh
+aizy plugin add https://github.com/<your-org>/aizy-incident.git   # or a local path
+aizy project set <project> --way aizy-incident
+aizy session new <project> --role aizy-incident:commander
+```
+
+Pair it with the observability, log and audit sources your team already uses (as MCP servers in the project), since the investigation is only as good as the data the investigators can reach. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated and shared across machines.

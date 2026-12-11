@@ -1,0 +1,44 @@
+{
+  "roles": [
+    {
+      "role": "commander",
+      "make": "Make Incident Commander",
+      "remove": "Remove Incident Commander",
+      "new": "New Incident Commander",
+      "single": true,
+      "keep": true,
+      "group": true,
+      "scope": true,
+      "hears": ["merged"],
+      "name": "{project}-commander",
+      "icon": "shield"
+    },
+    {
+      "role": "investigator",
+      "make": "Make Investigator",
+      "new": "New Investigator",
+      "scope": true,
+      "merge": false,
+      "icon": "eye"
+    },
+    {
+      "role": "timeline",
+      "make": "Make Timeline Keeper",
+      "remove": "Remove Timeline Keeper",
+      "new": "New Timeline Keeper",
+      "single": true,
+      "keep": true,
+      "merge": false,
+      "icon": "book"
+    },
+    {
+      "role": "challenger",
+      "make": "Make Challenger",
+      "remove": "Remove Challenger",
+      "new": "New Challenger",
+      "single": true,
+      "merge": false,
+      "icon": "compass"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "aizy-incident",
+  "description": "An Aizy way of working for a security incident response investigation: a commander keeps the hypothesis list and starts investigators on separate data sources, a timeline keeper holds the one corroborated evidence log, and a challenger argues against the leading theory",
+  "version": "0.1.0"
+}
