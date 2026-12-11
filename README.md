@@ -1,4 +1,4 @@
-# aizy-incident
+# aizy-response
 
 An [Aizy](https://aizy.gsquared.app/) way of working for a **security incident response investigation**. It coordinates several Claude sessions the way a good incident team works: one commander keeps the hypothesis list, investigators each work one data source in parallel, a timeline keeper holds the single corroborated evidence log, and a challenger argues against the leading theory.
 
@@ -8,10 +8,10 @@ The shape follows a documented pattern — splitting an incident across parallel
 
 | Role | Who starts it | What it does |
 |------|---------------|--------------|
-| `aizy-incident:commander` | you (one per project) | Keeps the incident scope and hypothesis list, starts investigators, reads only summaries, decides. Does not dig through raw logs. |
-| `aizy-incident:investigator` | the commander | Works one assigned data source or hypothesis, read-only, and reports findings with their source. |
-| `aizy-incident:timeline` | the commander (one per incident) | Holds the one timeline; corroborates each entry against a second source before promoting it to fact. |
-| `aizy-incident:challenger` | the commander (one per incident) | Argues against the leading theory and draws out facts only one investigator holds. |
+| `aizy-response:commander` | you (one per project) | Keeps the incident scope and hypothesis list, starts investigators, reads only summaries, decides. Does not dig through raw logs. |
+| `aizy-response:investigator` | the commander | Works one assigned data source or hypothesis, read-only, and reports findings with their source. |
+| `aizy-response:timeline` | the commander (one per incident) | Holds the one timeline; corroborates each entry against a second source before promoting it to fact. |
+| `aizy-response:challenger` | the commander (one per incident) | Argues against the leading theory and draws out facts only one investigator holds. |
 
 ## Read-only by default, containment to a human
 
@@ -28,8 +28,8 @@ The shape follows a documented pattern — splitting an incident across parallel
 Override per project without editing the plugin:
 
 ```sh
-aizy project set <project> --role-model aizy-incident:commander=claude-mythos-5-2
-aizy project set <project> --role-model aizy-incident:investigator=opus
+aizy project set <project> --role-model aizy-response:commander=claude-mythos-5-2
+aizy project set <project> --role-model aizy-response:investigator=opus
 ```
 
 `auto` returns a role to the model set here; `session new --model` picks one for a single session. Mythos is gated per organization — teammates without access should map the Mythos roles to a model they have.
@@ -37,9 +37,9 @@ aizy project set <project> --role-model aizy-incident:investigator=opus
 ## Install
 
 ```sh
-aizy plugin add https://github.com/ggal625/aizy-incident.git   # or a local path
-aizy project set <project> --way aizy-incident
-aizy session new <project> --role aizy-incident:commander
+aizy plugin add https://github.com/ggal625/aizy-response.git   # or a local path
+aizy project set <project> --way aizy-response
+aizy session new <project> --role aizy-response:commander
 ```
 
 Pair it with the observability, log and audit sources your team already uses (as MCP servers in the project), since the investigation is only as good as the data the investigators can reach. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated and shared across machines.
