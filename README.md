@@ -47,7 +47,7 @@ aizy project set <project> --role-model aizy-response:investigator=opus
 ## Install
 
 ```sh
-aizy plugin add https://github.com/ggal625/aizy-response.git   # or a local path
+aizy plugin add https://github.com/gsquared-app/aizy-response.git   # or a local path
 aizy project set <project> --way aizy-response
 aizy session new <project> --role aizy-response:commander
 ```
