@@ -23,6 +23,8 @@ The shape follows a documented pattern — splitting an incident across parallel
 | `aizy-response:timeline` | the commander (one per incident) | Holds the one timeline; corroborates each entry against a second source before promoting it to fact. |
 | `aizy-response:challenger` | the commander (one per incident) | Argues against the leading theory and draws out facts only one investigator holds. |
 
+You start only the commander, the one role Aizy offers you; the commander starts the rest, and Aizy lists each under it. Investigators work in worktrees of their own. The timeline keeper and the challenger each work in a folder of their own, with no git, in Claude Code's sandbox: their commands write only in that folder and reach no network.
+
 ## Read-only by default, containment to a human
 
 - Investigators **read and copy; they never change a system or clear a log**. Preserving evidence is part of the job.
@@ -53,3 +55,7 @@ aizy session new <project> --role aizy-response:commander
 ```
 
 Pair it with the observability, log and audit sources your team already uses (as MCP servers in the project), since the investigation is only as good as the data the investigators can reach. See [Your own way of working](https://aizy.gsquared.app/ways-of-working/) for how ways are added, updated and shared across machines.
+
+## Source
+
+Its source lives in Aizy's own repository, which is private, beside the Aizy code it depends on. Each Aizy release that changes it publishes it here, tagged with that release's version, so changes are made there and this repository takes no pull requests. To adjust it for your own use, fork it.
